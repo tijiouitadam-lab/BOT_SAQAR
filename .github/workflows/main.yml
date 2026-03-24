@@ -1,0 +1,23 @@
+name: Soqor Auto Bot
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:      # هادي باش تقدر تخدمو بيدك للتجربة
+  schedule:
+    - cron: '0 * * * *' # هادي كتعني يخدم راسو كل ساعة
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.9'
+
+      - name: Run Script
+        run: python collect.py
